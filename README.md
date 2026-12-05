@@ -4,37 +4,37 @@
 
 ---
 
-## 👋 САФАРОВ НУРЛАН — РАЗРАБОТЧИК НА С И C++
+## 👋 Сафаров Нурлан — Golang-разработчик
 
 ---
 
-### 🧭 ОБО МНЕ 
+### ОБО МНЕ: 
 
--   🌐 ЗАНИМАЮСЬ СИСТЕМНЫМ И СЕТЕВЫМ ПРОГРАММИРОВАНИЕМ
--   🛠️ СЕЙЧАС РАБОТАЮ НАД **ВИРТУАЛЬНОЙ МАШИНОЙ** НА **C**
--   📚 ПАРАЛЛЕЛЬНО ПИШУ **СОБСТВЕННЫЕ** КОНТЕЙНЕРЫ
--   💡СТРЕМЛЮСЬ К НАПИСАНИЮ **ЧИСТОГО**, **ПОДДЕРЖИВАЕМОГО** И **ЭФФЕКТИВНОГО** КОДА
--   🎓 УЧУСЬ НА **1-ОМ** КУРСЕ **МАГИСТРАТУРЫ** В ННГУ ИМЕНИ Н. И. ЛОБАЧЕВСКОГО ПО НАПРАВЛЕНИЮ **«ПРОГРАММНАЯ ИНЖЕНЕРИЯ»**  (2025-2027 гг.). 
-ОБРАЗОВАНИЕ — ВЫСШЕЕ ПРОФЕССИОНАЛЬНОЕ С ОТЛИЧИЕМ: **БАКАЛАВРИАТ** ПО НАПРАВЛЕНИЮ **«ФУНДАМЕНТАЛЬНАЯ ИНФОРМАТИКА И ИНФОРМАЦИОННЫЕ ТЕХНОЛОГИИ»** (2021-2025 гг.)
-- 🔭 ИНТЕРЕСЫ ВНЕ ПРОГРАММИРОВАНИЯ: ТЕОРЕТИЧЕСКАЯ ФИЗИКА (КОСМОЛОГИЯ), СПОРТИВНЫЙ БАДМИНТОН, ЭТИЧНЫЙ ХАКИНГ, ВЫСШАЯ МАТЕМАТИКА
+* **Специализация:** проектирую и разрабатываю отказоустойчивые микросервисы на **Go** (в том числе и асинхронную обработку данных)
+* **Системный бэкграунд:** раньше писал на **C и C++** (сборщик мусора, стековая виртуальная машина), благодаря чему хорошо понимаю работу памяти, многопоточность и внутреннее устройство систем.
+* **Алгоритмы:** в апреле 2026 года вошёл в топ лучших участников **«Тренировок по алгоритмам» от Яндекса**
+* **Подход к работе:** пишу чистый, тестируемый код, ценю конструктивное код-ревью и аргументированное обсуждение архитектуры
+* **Образование:** магистратура ННГУ им. Н. И. Лобачевского — **«Программная инженерия»** (2025–2027 гг.). Бакалавриат с отличием — **«Фундаментальная информатика и информационные технологии»** (2021–2025 гг.)
+* **Вне кода:** теоретическая физика (космология), спортивный бадминтон, этичный хакинг и высшая математика
 ---
 
-### 🔥 ИНТЕРЕСНЫЕ ПРОЕКТЫ
+### ИНТЕРЕСНЫЕ ПРОЕКТЫ
 
 
 <div align="center">
 <img src="https://user-images.githubusercontent.com/55389276/140866485-8fb1c876-9a8f-4d6a-98dc-08c4981eaf70.gif" width="300" height="200" />
 </div>
 
-| ПРОЕКТ | ОПИСАНИЕ |
-|--------|----------|
-| **СБОРЩИК МУСОРА НА C** | ПОЛНОЦЕННЫЙ СБОРЩИК МУСОРА, ОСНОВАННЫЙ НА АЛГОРИТМЕ ПРЕДВАРИТЕЛЬНОГО ПОМЕЧАНИЯ И ОЧИСТКИ — ЭФФЕКТИВНО ИДЕНТИФИЦИРУЕТ И ОСВОБОЖДАЕТ НЕИСПОЛЬЗУЕМУЮ ПАМЯТЬ (ПАРАЛЛЕЛЬНО ВЫПОЛНЯЕТСЯ ДЕФРАГМЕНТАЦИЯ), РАЗДЕЛЯЯ ПРОЦЕСС НА ЭТАПЫ МАРКИРОВКИ ДОСТИЖИМЫХ ОБЪЕКТОВ И ОЧИСТКИ НЕДОСТИЖИМЫХ 
-| **ВИРТУАЛЬНАЯ МАШИНА НА С** | НА ДАННЫЙ МОМЕНТ ВРЕМЕНИ РЕАЛИЗОВАН ПРОСТОЙ ПРОТОТИП СТЕКОВОЙ ВИРТУАЛЬНОЙ МАШИНЫ. ПЛАНОВАЯ ДАТА ЗАВЕРШЕНИЯ ПРОЕКТА — ЛЕТО 2027 ГОДА 
-| **КОНТЕЙНЕРЫ STL** | САМОПИСНЫЕ РЕАЛИЗАЦИИ ПОПУЛЯРНЫХ СТРУКТУР ДАННЫХ (В ПРОЦЕССЕ)
-| **ПЛАГИН ДЛЯ CLANG** |  ПЕРЕИМЕНОВЫВАЕТ ПЕРЕМЕННУЮ, ФУНКЦИЮ И КЛАСС В СООТВЕТСТВИИ С ИМЕНЕМ, УКАЗАННЫМ ПОЛЬЗОВАТЕЛЕМ
+| Проект | Стек и ключевые решения |
+| :--- | :--- |
+| **[URL Shortener](https://github.com/safarov-nm/go-url-shortener)** | **Go, Chi, Redis, PostgreSQL (`pgxpool`), Docker**<br>Сервис сокращения ссылок с криптостойкой генерацией кодов (`crypto/rand`), защитой от коллизий, кэшированием Cache-Aside в Redis (TTL 24 ч.) и асинхронным сбором статистики переходов в отдельной горутине без замедления ответа. Реализованы `slog`, Graceful Shutdown и юнит-тесты с моками |
+| **[Hybrid Task Tracker](https://github.com/safarov-nm/go-task-tracker)** | **Go, gRPC, Protobuf, REST API, PostgreSQL**<br>Сервис управления задачами с одновременной работой REST HTTP/JSON и gRPC (HTTP/2) транспортов поверх единого сервисного слоя. Спроектирован контракт в Protobuf, написан консольный gRPC-клиент, настроен маппинг ошибок в gRPC-статусы и одновременный Graceful Shutdown серверов |
+| **[Async Notification Service](https://github.com/safarov-nm/go-notification-service)** | **Go, PostgreSQL, Concurrency (`Worker Pool`)**<br>Сервис фоновых уведомлений с ограниченным пулом воркеров на буферизированных каналах и `sync.WaitGroup`. Реализован механизм **Crash Recovery** (восстановление зависших задач из БД при рестарте), политика Retry с экспоненциальной задержкой и идемпотентность через `Idempotency-Key` |
+| **Сборщик мусора на C++** | **C++, Управление памятью**<br>*(Под менторством экс-инженера Intel)* Реализован алгоритм Mark-and-Sweep, выделение памяти по стратегии First-Fit, обход графа объектов от корневых указателей и корректная обработка циклических ссылок (покрыто тестами на деревьях и графах). |
+| **Виртуальная машина на C** | **C, Низкоуровневая архитектура**<br>*(Под менторством экс-инженера Intel)* Стековая виртуальная машина и интерпретатор с поддержкой арифметических/логических операций, стековых инструкций (`PUSH`, `POP`, `DUP`, `SWAP`) и условных переходов |
 ---
 
-### 📊 РАСШИРЕННАЯ СТАТИСТИКА GITHUB
+### РАСШИРЕННАЯ СТАТИСТИКА GITHUB
 
 <div align="center">
   <table>
@@ -53,22 +53,19 @@
 
 ---
 
-### 🛠️ МОЙ СТЕК И ИНСТРУМЕНТЫ
+### МОЙ СТЕК И ИНСТРУМЕНТЫ
 
-<p align="center">
-<a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=c" alt="C" width="40" height="40"/> </a>
-<a href="https://isocpp.org/" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=cpp" alt="C++" width="40" height="40"/> </a>
-<a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=git" alt="Git" width="40" height="40"/> </a>
-<a href="https://www.linux.org/" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=linux" alt="Linux" width="40" height="40"/> </a>
-<a href="https://www.docker.com/" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=docker" alt="Docker" width="40" height="40"/> </a>
-<a href="https://www.postgresql.org/" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=postgres" alt="PostgreSQL" width="40" height="40"/> </a>
-<a href="https://code.visualstudio.com/" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=vscode" alt="VSCode" width="40" height="40"/> </a>
-<a href="https://cmake.org/" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=cmake" alt="CMake" width="40" height="40"/> </a>
-</p>
+
+
+<div align="center">
+
+[![My Skills](https://skillicons.dev/icons?i=go,postgres,redis,kafka,github,docker,prometheus,powershell,postman,git,linux,python,c,cpp,vscode,windows&perline=9)](https://skillicons.dev)
+
+</div>
 
 ---
 
-### 📞 СПОСОБЫ СВЯЗИ СО МНОЙ
+### СПОСОБЫ СВЯЗИ СО МНОЙ
 
 <p align="center">
 <a href="https://t.me/donnt_panic" target="_blank"><img align="center" src="https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" height="30" /></a>
@@ -79,21 +76,16 @@
 
 ---
 
-### 📄 ГИПЕРССЫЛКА НА РЕЗЮМЕ ИЗ HH.RU
+### ССЫЛКА НА РЕЗЮМЕ
 
 <p align="center">
-<a href="https://cloud.mail.ru/public/55rt/Vookf7AFZ" target="_blank">
+<a href="https://cloud.mail.ru/public/PUiL/Wwe47Nfxw" target="_blank">
   <img src="https://img.shields.io/badge/-📄_Резюме-2D3748?style=for-the-badge&logo=googledrive&logoColor=white" alt="Резюме" />
 </a>
 </p>
 
 ---
 
-### 📈 СТАТИСТИКА АКТИВНОСТИ
-
-<div align="center">
-  <img src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=safarov-nm&layout=donut&theme=radical&hide_border=true&langs_count=6&size_weight=0.5&count_weight=0.5" height="170" />
-</div>
-
+### СТАТИСТИКА АКТИВНОСТИ
 
 ![snake gif](https://raw.githubusercontent.com/safarov-nm/safarov-nm/output/github-snake.svg)
